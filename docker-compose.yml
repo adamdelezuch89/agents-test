@@ -1,0 +1,46 @@
+name: sdk-test
+
+# Każdy framework = osobny serwis/kontener (izolacja wersji + niezaufanego kodu).
+# Wspólne wyniki lądują w ./artifacts (montowane), skąd czyta je runner/compare.
+x-common: &common
+  env_file: .env
+  volumes:
+    - ./artifacts:/app/artifacts
+    - ./logs:/app/logs
+
+services:
+  openai-agents:
+    <<: *common
+    build:
+      context: .
+      args: { PIP_SPEC: "openai-agents[litellm]", ADAPTER: "openai_agents" }
+
+  langgraph:
+    <<: *common
+    build:
+      context: .
+      args: { PIP_SPEC: "langchain langgraph langgraph-supervisor langchain-anthropic", ADAPTER: "langgraph" }
+
+  deepagents:
+    <<: *common
+    build:
+      context: .
+      args: { PIP_SPEC: "deepagents langchain-anthropic", ADAPTER: "deepagents" }
+
+  anthropic:
+    <<: *common
+    build:
+      context: .
+      args: { PIP_SPEC: "claude-agent-sdk", ADAPTER: "anthropic" }
+
+  microsoft:
+    <<: *common
+    build:
+      context: .
+      args: { PIP_SPEC: "agent-framework agent-framework-anthropic opentelemetry-sdk --pre", ADAPTER: "microsoft" }
+
+  opencode:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile.opencode

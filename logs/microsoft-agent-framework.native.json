@@ -1,0 +1,377 @@
+[
+  {
+    "name": "invoke_agent trip-planner",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x67a2a6de7ffea335",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-07-07T09:33:50.061637Z",
+    "end_time": "2026-07-07T09:34:04.888384Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny.\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.\\nYou have access to skills containing domain-specific knowledge and capabilities.\\nEach skill provides specialized instructions, reference documents, and assets for specific tasks.\\n\\n<available_skills>\\n  <skill>\\n    <name>trip-report</name>\\n    <description>Format raportu podróżnego.</description>\\n  </skill>\\n</available_skills>\\n\\nWhen a task aligns with a skill's domain, follow these steps in exact order:\\n- Use `load_skill` to retrieve the skill's instructions.\\n- Follow the provided guidance.\\n- Use `read_skill_resource` to read any referenced resources, using the name exactly as listed\\n   (e.g. `\\\"style-guide\\\"` not `\\\"style-guide.md\\\"`, `\\\"references/FAQ\\\"` not `\\\"FAQ.md\\\"`).\\n\\n- Use `run_skill_script` to run referenced scripts, using the name exactly as listed.\\n- Pass script arguments inside `args` as a JSON object (e.g. `args: {\\\"length\\\": 24}`), not as top-level tool parameters.\\n\\nOnly load what is needed, when it is needed.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.provider.name": "microsoft.agent_framework",
+      "gen_ai.agent.id": "dc9e19a4-9564-41f8-9316-db517d697420",
+      "gen_ai.agent.name": "trip-planner",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.tool.definitions": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"Zwraca aktualną pogodę dla podanego miasta.\", \"parameters\": {\"properties\": {\"city\": {\"description\": \"Nazwa miasta\", \"title\": \"City\", \"type\": \"string\"}}, \"required\": [\"city\"], \"title\": \"get_weather_input\", \"type\": \"object\"}}}, {\"type\": \"function\", \"function\": {\"name\": \"packing-advisor\", \"description\": \"Na podstawie odczytu pogody układa listę rzeczy do spakowania.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"task\": {\"type\": \"string\", \"description\": \"Task for packing-advisor\"}}, \"required\": [\"task\"], \"additionalProperties\": false}}}]",
+      "gen_ai.response.finish_reasons": "[\"stop\"]",
+      "gen_ai.usage.input_tokens": 6101,
+      "gen_ai.usage.output_tokens": 505,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"name\": \"get_weather\", \"arguments\": {\"city\": \"Wrocław\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"response\": \"{\\\"city\\\": \\\"Wrocław\\\", \\\"temp_c\\\": 3, \\\"condition\\\": \\\"snow\\\"}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01Lxq24deJ9DE5aYraELpPao\", \"name\": \"packing-advisor\", \"arguments\": {\"task\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}}, {\"type\": \"tool_call\", \"id\": \"toolu_012XUPBdV8CoGe6sWVfuMEKh\", \"name\": \"load_skill\", \"arguments\": {\"skill_name\": \"trip-report\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"toolu_01Lxq24deJ9DE5aYraELpPao\", \"response\": \"- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\"}, {\"type\": \"tool_call_response\", \"id\": \"toolu_012XUPBdV8CoGe6sWVfuMEKh\", \"response\": \"<name>trip-report</name>\\n<description>Format raportu podróżnego.</description>\\n\\n<instructions>\\nRaport podróżny ma dokładnie trzy sekcje, w tej kolejności:\\n## Pogoda        — miasto, temperatura, warunki\\n## Do spakowania — lista wypunktowana\\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\\n\\n</instructions>\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"## Pogoda\\nWrocław, temperatura: 3°C, warunki: śnieg\\n\\n## Do spakowania\\n- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\\n\\n## Uwaga\\nTemperatura jest niska (3°C) i pada śnieg, więc ubierz się ciepło i uważaj na śliskie nawierzchnie.\"}]}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "chat claude-sonnet-5",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x6f6eb3f4f25c42b7",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:33:50.062944Z",
+    "end_time": "2026-07-07T09:33:53.044526Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny.\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.\\nYou have access to skills containing domain-specific knowledge and capabilities.\\nEach skill provides specialized instructions, reference documents, and assets for specific tasks.\\n\\n<available_skills>\\n  <skill>\\n    <name>trip-report</name>\\n    <description>Format raportu podróżnego.</description>\\n  </skill>\\n</available_skills>\\n\\nWhen a task aligns with a skill's domain, follow these steps in exact order:\\n- Use `load_skill` to retrieve the skill's instructions.\\n- Follow the provided guidance.\\n- Use `read_skill_resource` to read any referenced resources, using the name exactly as listed\\n   (e.g. `\\\"style-guide\\\"` not `\\\"style-guide.md\\\"`, `\\\"references/FAQ\\\"` not `\\\"FAQ.md\\\"`).\\n\\n- Use `run_skill_script` to run referenced scripts, using the name exactly as listed.\\n- Pass script arguments inside `args` as a JSON object (e.g. `args: {\\\"length\\\": 24}`), not as top-level tool parameters.\\n\\nOnly load what is needed, when it is needed.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "anthropic",
+      "server.address": "https://api.anthropic.com",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.response.id": "msg_011CcnU5R1GLEpL3TfeqS4Zb",
+      "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+      "gen_ai.response.model": "claude-sonnet-5",
+      "gen_ai.usage.input_tokens": 1781,
+      "gen_ai.usage.output_tokens": 85,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"name\": \"get_weather\", \"arguments\": {\"city\": \"Wrocław\"}}], \"finish_reason\": \"tool_call\"}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "execute_tool get_weather",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0xb1027c0626f512ee",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:33:53.045192Z",
+    "end_time": "2026-07-07T09:33:53.045666Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "get_weather",
+      "gen_ai.tool.call.id": "toolu_01RyQEmXD2qGvQqEYBEUyPMG",
+      "gen_ai.tool.type": "function",
+      "gen_ai.tool.description": "Zwraca aktualną pogodę dla podanego miasta.",
+      "gen_ai.tool.call.arguments": "{\"city\": \"Wrocław\"}",
+      "gen_ai.tool.call.result": "{\"city\": \"Wrocław\", \"temp_c\": 3, \"condition\": \"snow\"}",
+      "agent_framework.function.invocation.duration": 0.00038028900053177495
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "chat claude-sonnet-5",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0xcb018cc5eba223a1",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:33:53.046095Z",
+    "end_time": "2026-07-07T09:33:55.789824Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"name\": \"get_weather\", \"arguments\": {\"city\": \"Wrocław\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"response\": \"{\\\"city\\\": \\\"Wrocław\\\", \\\"temp_c\\\": 3, \\\"condition\\\": \\\"snow\\\"}\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.\\nYou have access to skills containing domain-specific knowledge and capabilities.\\nEach skill provides specialized instructions, reference documents, and assets for specific tasks.\\n\\n<available_skills>\\n  <skill>\\n    <name>trip-report</name>\\n    <description>Format raportu podróżnego.</description>\\n  </skill>\\n</available_skills>\\n\\nWhen a task aligns with a skill's domain, follow these steps in exact order:\\n- Use `load_skill` to retrieve the skill's instructions.\\n- Follow the provided guidance.\\n- Use `read_skill_resource` to read any referenced resources, using the name exactly as listed\\n   (e.g. `\\\"style-guide\\\"` not `\\\"style-guide.md\\\"`, `\\\"references/FAQ\\\"` not `\\\"FAQ.md\\\"`).\\n\\n- Use `run_skill_script` to run referenced scripts, using the name exactly as listed.\\n- Pass script arguments inside `args` as a JSON object (e.g. `args: {\\\"length\\\": 24}`), not as top-level tool parameters.\\n\\nOnly load what is needed, when it is needed.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "anthropic",
+      "server.address": "https://api.anthropic.com",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.response.id": "msg_011CcnU5c3HzY6XjFpDjA4V6",
+      "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+      "gen_ai.response.model": "claude-sonnet-5",
+      "gen_ai.usage.input_tokens": 1899,
+      "gen_ai.usage.output_tokens": 167,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01Lxq24deJ9DE5aYraELpPao\", \"name\": \"packing-advisor\", \"arguments\": {\"task\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}}, {\"type\": \"tool_call\", \"id\": \"toolu_012XUPBdV8CoGe6sWVfuMEKh\", \"name\": \"load_skill\", \"arguments\": {\"skill_name\": \"trip-report\"}}], \"finish_reason\": \"tool_call\"}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "execute_tool packing-advisor",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0xf7ead8a736fcab1e",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:33:55.790112Z",
+    "end_time": "2026-07-07T09:34:01.320612Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "packing-advisor",
+      "gen_ai.tool.call.id": "toolu_01Lxq24deJ9DE5aYraELpPao",
+      "gen_ai.tool.type": "function",
+      "gen_ai.tool.description": "Na podstawie odczytu pogody układa listę rzeczy do spakowania.",
+      "gen_ai.tool.call.arguments": "{\"task\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}",
+      "gen_ai.tool.call.result": "- Ciepła kurtka zimowa\n- Czapka, szalik, rękawiczki\n- Sweter/bluza pod kurtkę\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\n- Grube skarpety\n- Termiczna bielizna\n- Parasol lub kaptur (na wypadek mokrego śniegu)\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)",
+      "agent_framework.function.invocation.duration": 5.5304489270001795
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "invoke_agent packing-advisor",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x3154ff8deb3fda34",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xf7ead8a736fcab1e",
+    "start_time": "2026-07-07T09:33:55.790287Z",
+    "end_time": "2026-07-07T09:34:01.320546Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś doradcą pakowania. Dostajesz odczyt pogody (temp_c w °C, condition). Zwróć zwięzłą, wypunktowaną listę rzeczy do spakowania adekwatną do pogody. Nic poza listą.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.provider.name": "microsoft.agent_framework",
+      "gen_ai.agent.id": "04c0ea47-d720-447d-b652-c426a6055ca8",
+      "gen_ai.agent.name": "packing-advisor",
+      "gen_ai.agent.description": "Na podstawie odczytu pogody układa listę rzeczy do spakowania.",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.response.finish_reasons": "[\"stop\"]",
+      "gen_ai.usage.input_tokens": 290,
+      "gen_ai.usage.output_tokens": 181,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": null}, {\"type\": \"text\", \"content\": \"- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\"}]}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "chat claude-sonnet-5",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x8790dae03aa82990",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x3154ff8deb3fda34",
+    "start_time": "2026-07-07T09:33:55.790681Z",
+    "end_time": "2026-07-07T09:34:01.319734Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś doradcą pakowania. Dostajesz odczyt pogody (temp_c w °C, condition). Zwróć zwięzłą, wypunktowaną listę rzeczy do spakowania adekwatną do pogody. Nic poza listą.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "anthropic",
+      "server.address": "https://api.anthropic.com",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.response.id": "msg_011CcnU5omjeyKsz4A5tTv6L",
+      "gen_ai.response.finish_reasons": "[\"stop\"]",
+      "gen_ai.response.model": "claude-sonnet-5",
+      "gen_ai.usage.input_tokens": 290,
+      "gen_ai.usage.output_tokens": 181,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": null}, {\"type\": \"text\", \"content\": \"- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\"}], \"finish_reason\": \"stop\"}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "execute_tool load_skill",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x4287d191cb66e85b",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:33:55.792011Z",
+    "end_time": "2026-07-07T09:33:55.792071Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "load_skill",
+      "gen_ai.tool.call.id": "toolu_012XUPBdV8CoGe6sWVfuMEKh",
+      "gen_ai.tool.type": "function",
+      "gen_ai.tool.description": "Loads the full instructions for a specific skill.",
+      "gen_ai.tool.call.arguments": "{\"skill_name\": \"trip-report\"}",
+      "gen_ai.tool.call.result": "<name>trip-report</name>\n<description>Format raportu podróżnego.</description>\n\n<instructions>\nRaport podróżny ma dokładnie trzy sekcje, w tej kolejności:\n## Pogoda        — miasto, temperatura, warunki\n## Do spakowania — lista wypunktowana\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\n\n</instructions>",
+      "agent_framework.function.invocation.duration": 3.0126999263302423e-05
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  },
+  {
+    "name": "chat claude-sonnet-5",
+    "context": {
+      "trace_id": "0x3de8fc700339fc69fab15c8316417aaf",
+      "span_id": "0x73828341964fcae1",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x67a2a6de7ffea335",
+    "start_time": "2026-07-07T09:34:01.320993Z",
+    "end_time": "2026-07-07T09:34:04.888171Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"name\": \"get_weather\", \"arguments\": {\"city\": \"Wrocław\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"toolu_01RyQEmXD2qGvQqEYBEUyPMG\", \"response\": \"{\\\"city\\\": \\\"Wrocław\\\", \\\"temp_c\\\": 3, \\\"condition\\\": \\\"snow\\\"}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"reasoning\", \"content\": \"\"}, {\"type\": \"tool_call\", \"id\": \"toolu_01Lxq24deJ9DE5aYraELpPao\", \"name\": \"packing-advisor\", \"arguments\": {\"task\": \"Miasto: Wrocław, temperatura: 3°C, warunki: śnieg. Zaproponuj listę rzeczy do spakowania.\"}}, {\"type\": \"tool_call\", \"id\": \"toolu_012XUPBdV8CoGe6sWVfuMEKh\", \"name\": \"load_skill\", \"arguments\": {\"skill_name\": \"trip-report\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"toolu_01Lxq24deJ9DE5aYraELpPao\", \"response\": \"- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\"}, {\"type\": \"tool_call_response\", \"id\": \"toolu_012XUPBdV8CoGe6sWVfuMEKh\", \"response\": \"<name>trip-report</name>\\n<description>Format raportu podróżnego.</description>\\n\\n<instructions>\\nRaport podróżny ma dokładnie trzy sekcje, w tej kolejności:\\n## Pogoda        — miasto, temperatura, warunki\\n## Do spakowania — lista wypunktowana\\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\\n\\n</instructions>\"}]}]",
+      "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.\\nYou have access to skills containing domain-specific knowledge and capabilities.\\nEach skill provides specialized instructions, reference documents, and assets for specific tasks.\\n\\n<available_skills>\\n  <skill>\\n    <name>trip-report</name>\\n    <description>Format raportu podróżnego.</description>\\n  </skill>\\n</available_skills>\\n\\nWhen a task aligns with a skill's domain, follow these steps in exact order:\\n- Use `load_skill` to retrieve the skill's instructions.\\n- Follow the provided guidance.\\n- Use `read_skill_resource` to read any referenced resources, using the name exactly as listed\\n   (e.g. `\\\"style-guide\\\"` not `\\\"style-guide.md\\\"`, `\\\"references/FAQ\\\"` not `\\\"FAQ.md\\\"`).\\n\\n- Use `run_skill_script` to run referenced scripts, using the name exactly as listed.\\n- Pass script arguments inside `args` as a JSON object (e.g. `args: {\\\"length\\\": 24}`), not as top-level tool parameters.\\n\\nOnly load what is needed, when it is needed.\"}]",
+      "gen_ai.request.choice.count": 1,
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "anthropic",
+      "server.address": "https://api.anthropic.com",
+      "gen_ai.request.model": "claude-sonnet-5",
+      "gen_ai.response.id": "msg_011CcnU6Deg67mAoZZqMkUgX",
+      "gen_ai.response.finish_reasons": "[\"stop\"]",
+      "gen_ai.response.model": "claude-sonnet-5",
+      "gen_ai.usage.input_tokens": 2421,
+      "gen_ai.usage.output_tokens": 253,
+      "gen_ai.usage.cache_creation.input_tokens": 0,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"## Pogoda\\nWrocław, temperatura: 3°C, warunki: śnieg\\n\\n## Do spakowania\\n- Ciepła kurtka zimowa\\n- Czapka, szalik, rękawiczki\\n- Sweter/bluza pod kurtkę\\n- Wodoodporne, ocieplane buty (najlepiej zimowe)\\n- Grube skarpety\\n- Termiczna bielizna\\n- Parasol lub kaptur (na wypadek mokrego śniegu)\\n- Krem nawilżający na twarz/usta (ochrona przed zimnem)\\n\\n## Uwaga\\nTemperatura jest niska (3°C) i pada śnieg, więc ubierz się ciepło i uważaj na śliskie nawierzchnie.\"}], \"finish_reason\": \"stop\"}]"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.43.0",
+        "service.instance.id": "f845ef1d-a506-4ca5-ac6c-7cd51f6f60a2",
+        "service.name": "unknown_service"
+      },
+      "schema_url": ""
+    }
+  }
+]

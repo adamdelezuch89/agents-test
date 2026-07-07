@@ -1,0 +1,424 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "1eb42e11-d992-49c6-be18-7157597e3f96"
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": [
+        {
+          "signature": "EtQFCmMIDxgCKkAlaXMzUifhMD3cUjFlilIicqJtkEUMl++pgiNAhNE7oj/bkC4P9xy+9oTPzodXhVfZpBtX/oTsD62mbmsVywWxMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDKUFTGUfj3EEd1TcjBoMb/QE8BGikjX+k5j3IjDHvm+CMmmC3M64/dCAGMHWM8x3aNqWoQKjS23rOHlbn0CuxDiUoRo9swLa2iHAfdkqngSNYUaachbV2vtpQ1tcugXJfZQxB9N8+GMd2vEmSm10DQ7GIHCUQrSK1/LIuiEWZJ/SS/8BSX26povDbsNDVcooYZhTzOFwKn6ycbdoJopRmDC7njiWaPC4vjOnKT/L3f5qGTPBZkLPu2gWsO8SadRAeZBh2JPuYQwrzgPsTtXYcsnbGQuMD7CWX0u8nPjtdYyLQxS0hMZp3h00Hzq5W+LpXB/rqnOtvrR/lNurCE2w6lS6OUnHi7A2ci7NXDw8IPLrnqYZ0bO2+A1hJWcxdneMnV25oIVCMmrGuJF6oAlu4bcaVsFUh3onnMVJgEAF/M2TGFlf9am9zHCaNIfohvZ9xwcUx5O5djMAcmk+8LSnzsd5HPvbCTc1aB6bC6Dv0QtmE/8bTDDrVM5wNq7gS+KTv3D79oKkDs6TPGErho+xcKxvorE65EykhUs9CY6jAZ1e2SQ/dT6SKLc2psG6tG+fTu2MVQ1v622PTcX3aAz8awVGf3QbQR1A9WrdvTAln05CfmaUMB93bPUdcfmSMWNEznzbh+vRy2gLSJPgYatam4y+/prBzqj1l5Gbk4j70mp8KG46fqbbw1TrVQ+UWksxc3TosdpgVNCvPQmUXAVhHH8MLd/0aD86VwBjgMMZwIeSXhES1v1N5JGpJ9GZvmACVDYzZOqK5Jabbwm5xXC6Dr+RgJknWAZ1ZQQpu1xICUV48Iz8GFvRH+iz9aYg4BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GV5vGtoam3JsyHCNDjdbwW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "city": "Wrocław"
+          },
+          "name": "get_weather",
+          "type": "tool_use"
+        }
+      ],
+      "additional_kwargs": {},
+      "response_metadata": {
+        "id": "msg_011CcnU5yh2myEYenuCYdmWy",
+        "container": null,
+        "model": "claude-sonnet-5",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 779,
+          "output_tokens": 208,
+          "output_tokens_details": {
+            "thinking_tokens": 156
+          },
+          "server_tool_use": null,
+          "service_tier": "standard"
+        },
+        "model_name": "claude-sonnet-5",
+        "model_provider": "anthropic"
+      },
+      "type": "ai",
+      "name": "supervisor",
+      "id": "lc_run--019f3bed-465f-7743-a428-07c2020f130f-0",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Wrocław"
+          },
+          "id": "toolu_01GV5vGtoam3JsyHCNDjdbwW",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 779,
+        "output_tokens": 208,
+        "total_tokens": 987,
+        "input_token_details": {
+          "cache_read": 0,
+          "cache_creation": 0,
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        }
+      }
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "content": "{\"city\": \"Wrocław\", \"temp_c\": 3, \"condition\": \"snow\"}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "get_weather",
+      "id": "077c7f3b-3f54-4893-9580-e5c87c3353e2",
+      "tool_call_id": "toolu_01GV5vGtoam3JsyHCNDjdbwW",
+      "artifact": null,
+      "status": "success"
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": [
+        {
+          "signature": "EpMCCmMIDxgCKkDkGRKXK9/DknhJdiTkcXhxw4swQHTUeoD70KcdmXrMpigXXrG0hXUX4oMJ+tfrTdv5fgvg1kBFUGPbc8WwqADCMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDEFngyGQJ3lVkgz7vBoMY3rhyPGOJMUZBvaeIjCRPZxKFzP/bKjkukg8zIbGIDj7OsgxsPcZXvdG70bQrnEKWSdtAEXvcK4c0iJib58qXjhIeMy2hA6Tc9q5IYUz/En+0iJI4m6Q1uu5/ividkrDlkLAPklBoGx9pNDGmY1uRMKr5iqClFXZf+Phm+oaD626aGr7gGK9zfGzTPv12IXJqU4fCHKzFp+FC0vo6+oYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01B95s5wEsBUUvToZuy34anG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "name": "trip-report"
+          },
+          "name": "load_skill",
+          "type": "tool_use"
+        }
+      ],
+      "additional_kwargs": {},
+      "response_metadata": {
+        "id": "msg_011CcnU6H7n6cfyLKJLZNj1f",
+        "container": null,
+        "model": "claude-sonnet-5",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 1022,
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "thinking_tokens": 28
+          },
+          "server_tool_use": null,
+          "service_tier": "standard"
+        },
+        "model_name": "claude-sonnet-5",
+        "model_provider": "anthropic"
+      },
+      "type": "ai",
+      "name": "supervisor",
+      "id": "lc_run--019f3bed-67fd-7181-b36c-7eea67983583-0",
+      "tool_calls": [
+        {
+          "name": "load_skill",
+          "args": {
+            "name": "trip-report"
+          },
+          "id": "toolu_01B95s5wEsBUUvToZuy34anG",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 1022,
+        "output_tokens": 78,
+        "total_tokens": 1100,
+        "input_token_details": {
+          "cache_read": 0,
+          "cache_creation": 0,
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        }
+      }
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "content": "Raport podróżny ma dokładnie trzy sekcje, w tej kolejności:\n## Pogoda        — miasto, temperatura, warunki\n## Do spakowania — lista wypunktowana\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\n",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "load_skill",
+      "id": "3531a646-a337-48da-9498-cbf971f7e124",
+      "tool_call_id": "toolu_01B95s5wEsBUUvToZuy34anG",
+      "artifact": null,
+      "status": "success"
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": [
+        {
+          "text": "Teraz przekażę zapytanie do doradcy od pakowania, uwzględniając warunki pogodowe (3°C, śnieg).",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01YFBw5FHSK5yxWvPoYP7DeF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {},
+          "name": "transfer_to_packing-advisor",
+          "type": "tool_use"
+        }
+      ],
+      "additional_kwargs": {},
+      "response_metadata": {
+        "id": "msg_011CcnU6PvoWEAq4ffT5TXWf",
+        "container": null,
+        "model": "claude-sonnet-5",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 1212,
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard"
+        },
+        "model_name": "claude-sonnet-5",
+        "model_provider": "anthropic"
+      },
+      "type": "ai",
+      "name": "supervisor",
+      "id": "lc_run--019f3bed-6e18-7043-b7c7-e5f495846862-0",
+      "tool_calls": [
+        {
+          "name": "transfer_to_packing-advisor",
+          "args": {},
+          "id": "toolu_01YFBw5FHSK5yxWvPoYP7DeF",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 1212,
+        "output_tokens": 82,
+        "total_tokens": 1294,
+        "input_token_details": {
+          "cache_read": 0,
+          "cache_creation": 0,
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        }
+      }
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "content": "Successfully transferred to packing-advisor",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "__handoff_destination": "packing-advisor"
+      },
+      "type": "tool",
+      "name": "transfer_to_packing-advisor",
+      "id": "4722048c-4f0d-4fe8-b492-07f9da34bcf3",
+      "tool_call_id": "toolu_01YFBw5FHSK5yxWvPoYP7DeF",
+      "artifact": null,
+      "status": "success"
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": [
+        {
+          "signature": "EpUKCmMIDxgCKkDnz7z3AqCzK0eqpT2is0Nu3k+kibOkZEFVu60JYi2eu489Ji8eOWaKoWSHCZQqCBxrZg0sxQuu271qUY715dp4Mg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDHEAAlbDI0CJT2U2cRoMLUz2KClVCMSeu5BTIjCDuSLUQCK59G9IzPWThSpCC4al3txx4220zY/hTx5aWvyBguDcYCMFGhbu7/y7d4oq3wiRmpNs5mHbVIMgkLbMaU9jkRXSOtHr6B5pI/oCR0MmbVSM45kdgLy4b72Tws5QvnmFAPDeFq8RwaXFyoEZ4qCfIXuA53KZ7rCcQBAQqZTZEVe2ojECw/ss71LCUYc9vKZQ3Djk4g2iMXjXNOs4pakL+6Y62l4k0KpEzZxSnbfNRylxWRGs8w7SUgbhwTx34zBoklstXHVsXWqJdQYwV9KYt+vuD90/+o5NFJ74H2O5/dryDvF4HwZX/KyR+Dob2BwDOQv/g8B8Lkziyis9S2mergAStcGnQGcv1ARkjZgj67bXw0OvG31BuxNNhZmz0pXbnvxSY6ruETKw5nSLQtd4PUepMZ1vcgQ1YnLNu3a/jCnaXr2TDd9kDrRqbI1mNnoe5IFbtNPCstcv1nantCtMEiaIqA0kK8XjMtUiP8GjxvuPluAEW+6HA19+PwjJ12E8tC8Y+qVY+U5Gn7Sfh6f6rDb/F+gtfJtVnF51IjrNRFJlGbCLj5R6ZLovkQD4uTZEySyGmkqMLU7UTwptqCaJpMrEWfyhXzW5nkC4i97L+ETPr1ruwuWo1fp6omjKswYksSfFUzDmVqZUY1B886klkVzmlbdQbLtK4HYjPCGE6useYK8w7oJLcBzsP6caISwz4u4oe6TM98aOiefyRL7CiPuMQj7yG31e+K67I7/s4VxgA/pfgDOjOAD9tp3uMZi+xmPJwOMH7Snf3nOc4T7AaQf0e1EQBjPSCWJxkha02RYrB/K16E9PCCyeADm22iVPDjigFT+asA0aBNTdMIY0lcwRql5pu0tROjnN/EiBC6gfEDivwWLBhPQDcYEWxIXiyQkba2b9HhgA4I2JdemDkB2fxeI+yXtim3Y4Zj9AcA1nwfRe72uUpuyNgFi8Mks7VYJcHkMbkJWhWSiU3fpq1RBHvqf6B4r086lEHyM24tXAjsKjFKNznnIYP+rUxkBRcMyjNEakTsYHQfaJvkp3VRYNRewtzH6w3gyT8MejXXvDC3ZGvaQ40Qg3W0vQig6tsjt5VivU2S6xoaTGvqDB0yolgHihkrlov0MI3eZs65PcfiSaWbYgYBO/WF0UB5TVFMVgQDrI9R9S9XUL+14esRhLbJtURoOw2PrbKB9Ao8EdRB8tdDPEC/pLpsuoo7iucBl6hhp4NmEzrPrP8uNaQm+u+rTLITLXNiuER/kwsnggKAPJ4IFtC32pWXp0hYkITIE3K8hzii8OEXGGxDFXwsqwdSU+bfhMcxyPb2tymin0FPGV0EreiZ8ZQyEY5iE1DmjSMjwbKM0Xanmzc9JA3M+T9EVcROpF+j/ZioJBau1ChmyeSvqkA/Pi4+UhAknZA5BXwg/Csy5QUBX2BebGChwu6j+rVhbopX4KpLp7dSatgUMdCu5UH5Xe0dfenu2Ibld3vrnxG8f6fgEJX5atKYl5zDz1RmKX/ekPEBqrfgd3LwxnjElbGrNWROBdlJk1CqHuwgGqlWen5x8ybG4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "## Pogoda\nWrocław, 3°C, śnieg\n\n## Do spakowania\n- Ciepła kurtka zimowa\n- Czapka, szalik, rękawiczki\n- Sweter/polar (warstwy)\n- Wodoodporne, ocieplane buty z dobrą przyczepnością\n- Termiczna bielizna\n- Grube skarpety\n- Parasol lub kaptur (na mokry śnieg)\n\n## Uwaga\nTemperatura jest bliska zeru, więc na chodnikach może być ślisko — zachowaj ostrożność.",
+          "type": "text"
+        }
+      ],
+      "additional_kwargs": {},
+      "response_metadata": {
+        "id": "msg_011CcnU6ZayufTou86pmgxb1",
+        "container": null,
+        "model": "claude-sonnet-5",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 693,
+          "output_tokens": 555,
+          "output_tokens_details": {
+            "thinking_tokens": 358
+          },
+          "server_tool_use": null,
+          "service_tier": "standard"
+        },
+        "model_name": "claude-sonnet-5",
+        "model_provider": "anthropic"
+      },
+      "type": "ai",
+      "name": "packing-advisor",
+      "id": "lc_run--019f3bed-7715-7cb3-90b9-78874f3a78ac-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 693,
+        "output_tokens": 555,
+        "total_tokens": 1248,
+        "input_token_details": {
+          "cache_read": 0,
+          "cache_creation": 0,
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        }
+      }
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "Transferring back to supervisor",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "__is_handoff_back": true
+      },
+      "type": "ai",
+      "name": "packing-advisor",
+      "id": "93294efd-61ae-4ab8-8fe6-c7b1e7c753ca",
+      "tool_calls": [
+        {
+          "name": "transfer_back_to_supervisor",
+          "args": {},
+          "id": "b382c465-dd45-4f99-bc6f-3326cf39eaf7",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "content": "Successfully transferred back to supervisor",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "__is_handoff_back": true
+      },
+      "type": "tool",
+      "name": "transfer_back_to_supervisor",
+      "id": "9f990c99-ff7c-4a48-9dcc-2de161cdce2b",
+      "tool_call_id": "b382c465-dd45-4f99-bc6f-3326cf39eaf7",
+      "artifact": null,
+      "status": "success"
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "Raport podróżny do Wrocławia został przygotowany:\n\n## Pogoda\nWrocław, 3°C, śnieg\n\n## Do spakowania\n- Ciepła kurtka zimowa\n- Czapka, szalik, rękawiczki\n- Sweter/polar (warstwy)\n- Wodoodporne, ocieplane buty z dobrą przyczepnością\n- Termiczna bielizna\n- Grube skarpety\n- Parasol lub kaptur (na mokry śnieg)\n\n## Uwaga\nTemperatura jest bliska zeru, więc na chodnikach może być ślisko — zachowaj ostrożność.",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "id": "msg_011CcnU7DNamik2KmjFDteNA",
+        "container": null,
+        "model": "claude-sonnet-5",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 1933,
+          "output_tokens": 219,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard"
+        },
+        "model_name": "claude-sonnet-5",
+        "model_provider": "anthropic"
+      },
+      "type": "ai",
+      "name": "supervisor",
+      "id": "lc_run--019f3bed-992e-73c1-9845-b6395771b7a5-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 1933,
+        "output_tokens": 219,
+        "total_tokens": 2152,
+        "input_token_details": {
+          "cache_read": 0,
+          "cache_creation": 0,
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        }
+      }
+    }
+  }
+]

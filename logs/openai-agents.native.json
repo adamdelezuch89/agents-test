@@ -1,0 +1,675 @@
+[
+  {
+    "object": "trace.span",
+    "id": "span_3242cc10b8a8467aa47ebbe7",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": null,
+    "started_at": "2026-07-07T09:32:37.627000+00:00",
+    "ended_at": "2026-07-07T09:32:50.826133+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "task",
+      "data": {
+        "sdk_span_type": "task",
+        "name": "Agent workflow",
+        "usage": {
+          "input_tokens": 3444,
+          "output_tokens": 608,
+          "cached_input_tokens": 0,
+          "requests": 4,
+          "total_tokens": 4052
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_4b13f98f349c42c8babac0e9",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_3242cc10b8a8467aa47ebbe7",
+    "started_at": "2026-07-07T09:32:37.628489+00:00",
+    "ended_at": "2026-07-07T09:32:50.826066+00:00",
+    "span_data": {
+      "type": "agent",
+      "name": "trip-planner",
+      "handoffs": [],
+      "tools": [
+        "get_weather",
+        "load_skill",
+        "packing-advisor"
+      ],
+      "output_type": "str"
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_9356baaba5b54a20aaa13868",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_4b13f98f349c42c8babac0e9",
+    "started_at": "2026-07-07T09:32:37.628628+00:00",
+    "ended_at": "2026-07-07T09:32:41.475444+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "turn",
+      "data": {
+        "sdk_span_type": "turn",
+        "turn": 1,
+        "agent_name": "trip-planner",
+        "usage": {
+          "input_tokens": 889,
+          "output_tokens": 193,
+          "cached_input_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_5e0eb808d09943bb8ab71564",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_9356baaba5b54a20aaa13868",
+    "started_at": "2026-07-07T09:32:37.629457+00:00",
+    "ended_at": "2026-07-07T09:32:41.464693+00:00",
+    "span_data": {
+      "type": "generation",
+      "input": [
+        {
+          "content": "Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.",
+          "role": "system"
+        },
+        {
+          "role": "user",
+          "content": "Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny."
+        }
+      ],
+      "output": [
+        {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "index": 1,
+              "caller": {
+                "type": "direct"
+              },
+              "function": {
+                "arguments": "{\"city\": \"Wroc\\u0142aw\"}",
+                "name": "get_weather"
+              },
+              "id": "toolu_01Kk76voYsQapuZkDaKAeM88",
+              "type": "function"
+            },
+            {
+              "index": 2,
+              "caller": {
+                "type": "direct"
+              },
+              "function": {
+                "arguments": "{\"name\": \"trip-report\"}",
+                "name": "load_skill"
+              },
+              "id": "toolu_01YKY7YaqZZNJKTuxwJ42ZwS",
+              "type": "function"
+            }
+          ],
+          "function_call": null,
+          "reasoning_content": "",
+          "thinking_blocks": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "EvgDCmMIDxgCKkDMyzcNtmaAXkqwNQAvByntssfLNjyprnWIE7J9zfyBDhDZpZ4M3uWOpAA+8olhuWhe22b9+yef1KOdtqS5vGf7Mg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDJU+RtXIZPm4n7QXqxoMdMQt2H0V7y4/cVgcIjAufF6snEW0IENsVShjsMJTjfLOJE31JQxlZ5+K32+WghLfA2GvkN+gsOitwMMkumoqwgJb0+P+Hr9qUsdvPRXc+rlwfW8fndt3hSy+76NKgJMcUGttd+pQIw51Z4btK5PzQ1sj1BM1sxa84A3mh0NVUJz2WYHz5eYU9EPesqS02cYbor3Dy2HJ3f2AzfEWIs/eEm4mRG/XBCVM7OjzfAz1ygogkbIyB5ffGLUmjcXHOt3YkC50LLvY/8av8WIpWGOpM7nIhZwky3bljnDiG+krA7eImbAovRPV0Hg8Nn9mcY9tGDsz9H/jz2owx24OFXEMXxl3FNDfBIYcSANyOkapdQ7pAEQodEnpaxnSAEqAe1DN7RVI/aaCdW7r/MIvVcEW1MsDRDDkoPPdshzyXZYEHPvYqlJpc+rS3NNpQAMWoja7/dGJVl0uy17ii5d3tIwx+9T/i3vmJ9wohoKjKUM7puQ0l6gescgrg8SHcUUAZlvTphEEGAE="
+            }
+          ],
+          "provider_specific_fields": {
+            "citations": null,
+            "thinking_blocks": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "EvgDCmMIDxgCKkDMyzcNtmaAXkqwNQAvByntssfLNjyprnWIE7J9zfyBDhDZpZ4M3uWOpAA+8olhuWhe22b9+yef1KOdtqS5vGf7Mg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDJU+RtXIZPm4n7QXqxoMdMQt2H0V7y4/cVgcIjAufF6snEW0IENsVShjsMJTjfLOJE31JQxlZ5+K32+WghLfA2GvkN+gsOitwMMkumoqwgJb0+P+Hr9qUsdvPRXc+rlwfW8fndt3hSy+76NKgJMcUGttd+pQIw51Z4btK5PzQ1sj1BM1sxa84A3mh0NVUJz2WYHz5eYU9EPesqS02cYbor3Dy2HJ3f2AzfEWIs/eEm4mRG/XBCVM7OjzfAz1ygogkbIyB5ffGLUmjcXHOt3YkC50LLvY/8av8WIpWGOpM7nIhZwky3bljnDiG+krA7eImbAovRPV0Hg8Nn9mcY9tGDsz9H/jz2owx24OFXEMXxl3FNDfBIYcSANyOkapdQ7pAEQodEnpaxnSAEqAe1DN7RVI/aaCdW7r/MIvVcEW1MsDRDDkoPPdshzyXZYEHPvYqlJpc+rS3NNpQAMWoja7/dGJVl0uy17ii5d3tIwx+9T/i3vmJ9wohoKjKUM7puQ0l6gescgrg8SHcUUAZlvTphEEGAE="
+              }
+            ]
+          }
+        }
+      ],
+      "model": "anthropic/claude-sonnet-5",
+      "model_config": {
+        "temperature": null,
+        "top_p": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "tool_choice": null,
+        "parallel_tool_calls": null,
+        "truncation": null,
+        "max_tokens": null,
+        "reasoning": null,
+        "verbosity": null,
+        "metadata": null,
+        "store": null,
+        "prompt_cache_retention": null,
+        "include_usage": null,
+        "response_include": null,
+        "top_logprobs": null,
+        "retry": null,
+        "context_management": null,
+        "base_url": "",
+        "model_impl": "litellm"
+      },
+      "usage": {
+        "requests": 1,
+        "input_tokens": 889,
+        "output_tokens": 193,
+        "total_tokens": 1082,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_a773c54e5547419dbc520b64",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_9356baaba5b54a20aaa13868",
+    "started_at": "2026-07-07T09:32:41.473890+00:00",
+    "ended_at": "2026-07-07T09:32:41.475163+00:00",
+    "span_data": {
+      "type": "function",
+      "name": "get_weather",
+      "input": "{\"city\": \"Wroc\\u0142aw\"}",
+      "output": "{\"city\": \"Wrocław\", \"temp_c\": 3, \"condition\": \"snow\"}",
+      "mcp_data": null
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_b43b9268642a4682b30c4f0f",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_9356baaba5b54a20aaa13868",
+    "started_at": "2026-07-07T09:32:41.474012+00:00",
+    "ended_at": "2026-07-07T09:32:41.475186+00:00",
+    "span_data": {
+      "type": "function",
+      "name": "load_skill",
+      "input": "{\"name\": \"trip-report\"}",
+      "output": "Raport podróżny ma dokładnie trzy sekcje, w tej kolejności:\n## Pogoda        — miasto, temperatura, warunki\n## Do spakowania — lista wypunktowana\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\n",
+      "mcp_data": null
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_4945ca30db2e4be4a22c523d",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_4b13f98f349c42c8babac0e9",
+    "started_at": "2026-07-07T09:32:41.475676+00:00",
+    "ended_at": "2026-07-07T09:32:47.420536+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "turn",
+      "data": {
+        "sdk_span_type": "turn",
+        "turn": 2,
+        "agent_name": "trip-planner",
+        "usage": {
+          "input_tokens": 1246,
+          "output_tokens": 213,
+          "cached_input_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_ee2e71f835074ae1b7a98b92",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_4945ca30db2e4be4a22c523d",
+    "started_at": "2026-07-07T09:32:41.476286+00:00",
+    "ended_at": "2026-07-07T09:32:43.277376+00:00",
+    "span_data": {
+      "type": "generation",
+      "input": [
+        {
+          "content": "Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.",
+          "role": "system"
+        },
+        {
+          "role": "user",
+          "content": "Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "toolu_01Kk76voYsQapuZkDaKAeM88",
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\": \"Wroc\\u0142aw\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_01Kk76voYsQapuZkDaKAeM88",
+          "content": "{\"city\": \"Wrocław\", \"temp_c\": 3, \"condition\": \"snow\"}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "toolu_01YKY7YaqZZNJKTuxwJ42ZwS",
+              "type": "function",
+              "function": {
+                "name": "load_skill",
+                "arguments": "{\"name\": \"trip-report\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_01YKY7YaqZZNJKTuxwJ42ZwS",
+          "content": "Raport podróżny ma dokładnie trzy sekcje, w tej kolejności:\n## Pogoda        — miasto, temperatura, warunki\n## Do spakowania — lista wypunktowana\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\n"
+        }
+      ],
+      "output": [
+        {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "index": 1,
+              "caller": {
+                "type": "direct"
+              },
+              "function": {
+                "arguments": "{\"input\": \"Wroc\\u0142aw, 3\\u00b0C, \\u015bnieg\"}",
+                "name": "packing-advisor"
+              },
+              "id": "toolu_01EbtsVQZ3kWzXDjhGEKKGvm",
+              "type": "function"
+            }
+          ],
+          "function_call": null,
+          "reasoning_content": "",
+          "thinking_blocks": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "EvUBCmMIDxgCKkBf0RsFPn4XzhcjajIdMDabLmbP1SHdg4uBLETCk3nh/7W8fnBDNITMAIvyFXMgSNw/yvmUSXpXv+1RPlIXXyLIMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDMZnfk1LcPkbzuv5cRoMBjViScvsiCGxBwEgIjD4jwdkKGBNfRhA4M8VXW8ojQrMwjB5WnbgwjJjRmbiZjRxqAddt6hRWzOTosJEX0YqQL/g1aoUnAfHW+wtNB2dyInO1L3J+mXTZmBgBdgqRuAOE6xvN0FUt2wacJUAMBoKWlGBevMt/4x+zH2xQd4LAKUYAQ=="
+            }
+          ],
+          "provider_specific_fields": {
+            "citations": null,
+            "thinking_blocks": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "EvUBCmMIDxgCKkBf0RsFPn4XzhcjajIdMDabLmbP1SHdg4uBLETCk3nh/7W8fnBDNITMAIvyFXMgSNw/yvmUSXpXv+1RPlIXXyLIMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDMZnfk1LcPkbzuv5cRoMBjViScvsiCGxBwEgIjD4jwdkKGBNfRhA4M8VXW8ojQrMwjB5WnbgwjJjRmbiZjRxqAddt6hRWzOTosJEX0YqQL/g1aoUnAfHW+wtNB2dyInO1L3J+mXTZmBgBdgqRuAOE6xvN0FUt2wacJUAMBoKWlGBevMt/4x+zH2xQd4LAKUYAQ=="
+              }
+            ]
+          }
+        }
+      ],
+      "model": "anthropic/claude-sonnet-5",
+      "model_config": {
+        "temperature": null,
+        "top_p": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "tool_choice": null,
+        "parallel_tool_calls": null,
+        "truncation": null,
+        "max_tokens": null,
+        "reasoning": null,
+        "verbosity": null,
+        "metadata": null,
+        "store": null,
+        "prompt_cache_retention": null,
+        "include_usage": null,
+        "response_include": null,
+        "top_logprobs": null,
+        "retry": null,
+        "context_management": null,
+        "base_url": "",
+        "model_impl": "litellm"
+      },
+      "usage": {
+        "requests": 1,
+        "input_tokens": 1136,
+        "output_tokens": 82,
+        "total_tokens": 1218,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_c93ea5182ed24891974a0704",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_4945ca30db2e4be4a22c523d",
+    "started_at": "2026-07-07T09:32:43.279312+00:00",
+    "ended_at": "2026-07-07T09:32:47.420390+00:00",
+    "span_data": {
+      "type": "function",
+      "name": "packing-advisor",
+      "input": "{\"input\": \"Wroc\\u0142aw, 3\\u00b0C, \\u015bnieg\"}",
+      "output": "- Ciepła kurtka zimowa\n- Czapka i szalik\n- Rękawiczki\n- Wodoodporne buty zimowe\n- Ciepłe skarpety\n- Sweter/bluza polarowa\n- Termiczna bielizna\n- Parasol lub kaptur (na śnieg)",
+      "mcp_data": null
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_b8c2495af6d441f59c8d064c",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_c93ea5182ed24891974a0704",
+    "started_at": "2026-07-07T09:32:43.280214+00:00",
+    "ended_at": "2026-07-07T09:32:47.420244+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "task",
+      "data": {
+        "sdk_span_type": "task",
+        "name": "Agent workflow",
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 131,
+          "cached_input_tokens": 0,
+          "requests": 1,
+          "total_tokens": 241
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_f5c81ad944984ae19e28a15e",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_b8c2495af6d441f59c8d064c",
+    "started_at": "2026-07-07T09:32:43.280795+00:00",
+    "ended_at": "2026-07-07T09:32:47.420204+00:00",
+    "span_data": {
+      "type": "agent",
+      "name": "packing-advisor",
+      "handoffs": [],
+      "tools": [],
+      "output_type": "str"
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_44cc37c9332d4341b20e5362",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_f5c81ad944984ae19e28a15e",
+    "started_at": "2026-07-07T09:32:43.280946+00:00",
+    "ended_at": "2026-07-07T09:32:47.419921+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "turn",
+      "data": {
+        "sdk_span_type": "turn",
+        "turn": 1,
+        "agent_name": "packing-advisor",
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 131,
+          "cached_input_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_316f2e7ea5214cbd9e802164",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_44cc37c9332d4341b20e5362",
+    "started_at": "2026-07-07T09:32:43.281675+00:00",
+    "ended_at": "2026-07-07T09:32:47.418873+00:00",
+    "span_data": {
+      "type": "generation",
+      "input": [
+        {
+          "content": "Jesteś doradcą pakowania. Dostajesz odczyt pogody (temp_c w °C, condition). Zwróć zwięzłą, wypunktowaną listę rzeczy do spakowania adekwatną do pogody. Nic poza listą.",
+          "role": "system"
+        },
+        {
+          "role": "user",
+          "content": "Wrocław, 3°C, śnieg"
+        }
+      ],
+      "output": [
+        {
+          "content": "- Ciepła kurtka zimowa\n- Czapka i szalik\n- Rękawiczki\n- Wodoodporne buty zimowe\n- Ciepłe skarpety\n- Sweter/bluza polarowa\n- Termiczna bielizna\n- Parasol lub kaptur (na śnieg)",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "reasoning_content": "",
+          "thinking_blocks": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "EvABCmMIDxgCKkCmckx9aq7BbBF3FCFDpULtNveM0aNPJjyCdrbAE+leP+ZeQdjM7nb+JSAE2sKr/nP0hQ86ghBqabdGZGcD1RTPMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDLwFoz3Ls7dwSeseRhoMNkduAfMg87LtQSipIjCwadVipzLTqNA0VJ0HJwdFERZgsunX3F0o7EA94XiKMknZ/jSdn6Iv94wEBq/NvWoqO2jv4yy6dlAqQXl/wBOnmU+BOvXOwRPn+v0JE1KUlYIH+ySTEdkgS4Fd2/uLA41sSOC0nHlHEBLzpCN2GAE="
+            }
+          ],
+          "provider_specific_fields": {
+            "citations": null,
+            "thinking_blocks": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "EvABCmMIDxgCKkCmckx9aq7BbBF3FCFDpULtNveM0aNPJjyCdrbAE+leP+ZeQdjM7nb+JSAE2sKr/nP0hQ86ghBqabdGZGcD1RTPMg9jbGF1ZGUtc29ubmV0LTU4AEIIdGhpbmtpbmcSDLwFoz3Ls7dwSeseRhoMNkduAfMg87LtQSipIjCwadVipzLTqNA0VJ0HJwdFERZgsunX3F0o7EA94XiKMknZ/jSdn6Iv94wEBq/NvWoqO2jv4yy6dlAqQXl/wBOnmU+BOvXOwRPn+v0JE1KUlYIH+ySTEdkgS4Fd2/uLA41sSOC0nHlHEBLzpCN2GAE="
+              }
+            ]
+          }
+        }
+      ],
+      "model": "anthropic/claude-sonnet-5",
+      "model_config": {
+        "temperature": null,
+        "top_p": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "tool_choice": null,
+        "parallel_tool_calls": null,
+        "truncation": null,
+        "max_tokens": null,
+        "reasoning": null,
+        "verbosity": null,
+        "metadata": null,
+        "store": null,
+        "prompt_cache_retention": null,
+        "include_usage": null,
+        "response_include": null,
+        "top_logprobs": null,
+        "retry": null,
+        "context_management": null,
+        "base_url": "",
+        "model_impl": "litellm"
+      },
+      "usage": {
+        "requests": 1,
+        "input_tokens": 110,
+        "output_tokens": 131,
+        "total_tokens": 241,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_82200236c7f546209ec05170",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_4b13f98f349c42c8babac0e9",
+    "started_at": "2026-07-07T09:32:47.420728+00:00",
+    "ended_at": "2026-07-07T09:32:50.825298+00:00",
+    "span_data": {
+      "type": "custom",
+      "name": "turn",
+      "data": {
+        "sdk_span_type": "turn",
+        "turn": 3,
+        "agent_name": "trip-planner",
+        "usage": {
+          "input_tokens": 1309,
+          "output_tokens": 202,
+          "cached_input_tokens": 0
+        }
+      }
+    },
+    "error": null
+  },
+  {
+    "object": "trace.span",
+    "id": "span_dc92973a3a964abc9e9d4d6e",
+    "trace_id": "trace_e43a7061193e42a79ecd658348bc1828",
+    "parent_id": "span_82200236c7f546209ec05170",
+    "started_at": "2026-07-07T09:32:47.421187+00:00",
+    "ended_at": "2026-07-07T09:32:50.823685+00:00",
+    "span_data": {
+      "type": "generation",
+      "input": [
+        {
+          "content": "Jesteś asystentem planowania podróży. Masz do dyspozycji narzędzia, subagentów i skille — korzystaj z nich wedle potrzeby, aby wykonać zadanie użytkownika. Nie wymyślaj danych, które możesz uzyskać narzędziem.",
+          "role": "system"
+        },
+        {
+          "role": "user",
+          "content": "Użytkownik wybiera się do miasta Wrocław. Sprawdź tamtejszą pogodę, ustal, co spakować, i zwróć krótki raport podróżny."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "toolu_01Kk76voYsQapuZkDaKAeM88",
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\": \"Wroc\\u0142aw\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_01Kk76voYsQapuZkDaKAeM88",
+          "content": "{\"city\": \"Wrocław\", \"temp_c\": 3, \"condition\": \"snow\"}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "toolu_01YKY7YaqZZNJKTuxwJ42ZwS",
+              "type": "function",
+              "function": {
+                "name": "load_skill",
+                "arguments": "{\"name\": \"trip-report\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_01YKY7YaqZZNJKTuxwJ42ZwS",
+          "content": "Raport podróżny ma dokładnie trzy sekcje, w tej kolejności:\n## Pogoda        — miasto, temperatura, warunki\n## Do spakowania — lista wypunktowana\n## Uwaga         — jedno zdanie ostrzeżenia, jeśli temp < 5°C\n"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "toolu_01EbtsVQZ3kWzXDjhGEKKGvm",
+              "type": "function",
+              "function": {
+                "name": "packing-advisor",
+                "arguments": "{\"input\": \"Wroc\\u0142aw, 3\\u00b0C, \\u015bnieg\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_01EbtsVQZ3kWzXDjhGEKKGvm",
+          "content": "- Ciepła kurtka zimowa\n- Czapka i szalik\n- Rękawiczki\n- Wodoodporne buty zimowe\n- Ciepłe skarpety\n- Sweter/bluza polarowa\n- Termiczna bielizna\n- Parasol lub kaptur (na śnieg)"
+        }
+      ],
+      "output": [
+        {
+          "content": "## Pogoda\nWrocław, temperatura 3°C, warunki: śnieg.\n\n## Do spakowania\n- Ciepła kurtka zimowa\n- Czapka i szalik\n- Rękawiczki\n- Wodoodporne buty zimowe\n- Ciepłe skarpety\n- Sweter/bluza polarowa\n- Termiczna bielizna\n- Parasol lub kaptur (na śnieg)\n\n## Uwaga\nTemperatura jest niska (3°C) i pada śnieg, więc ubierz się ciepło i uważaj na śliskie chodniki.",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "provider_specific_fields": {
+            "citations": null,
+            "thinking_blocks": null
+          }
+        }
+      ],
+      "model": "anthropic/claude-sonnet-5",
+      "model_config": {
+        "temperature": null,
+        "top_p": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "tool_choice": null,
+        "parallel_tool_calls": null,
+        "truncation": null,
+        "max_tokens": null,
+        "reasoning": null,
+        "verbosity": null,
+        "metadata": null,
+        "store": null,
+        "prompt_cache_retention": null,
+        "include_usage": null,
+        "response_include": null,
+        "top_logprobs": null,
+        "retry": null,
+        "context_management": null,
+        "base_url": "",
+        "model_impl": "litellm"
+      },
+      "usage": {
+        "requests": 1,
+        "input_tokens": 1309,
+        "output_tokens": 202,
+        "total_tokens": 1511,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "error": null
+  }
+]

@@ -1,0 +1,32 @@
+# OpenCode to samodzielny agent (npm), nie biblioteka Python. Obraz łączy Node (uruchamia
+# opencode) z Pythonem (adapter/harness/case/runner to czysty Python).
+FROM node:22-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 7-dniowa kwarantanna dla npm: --before = odpowiednik exclude-newer (sliding window).
+# Instaluje paczki w stanie sprzed 7 dni. Reguła: ci-supply-chain (minimumReleaseAge).
+RUN npm install -g --before "$(node -e 'console.log(new Date(Date.now() - 7*864e5).toISOString())')" \
+    opencode-ai
+
+COPY case/ ./case/
+COPY runner/ ./runner/
+COPY adapters/ ./adapters/
+
+# Custom toole importują @opencode-ai/plugin — bare-specifier musi być rozwiązywalny
+# z .opencode/node_modules (dynamiczny import pliku .opencode/tools/*.ts). Globalny install
+# NIE wystarcza; auto-install opencode w tle bywa flaky, więc instalujemy deterministycznie.
+RUN cd /app/adapters/opencode/project/.opencode \
+    && npm install --before "$(node -e 'console.log(new Date(Date.now() - 7*864e5).toISOString())')"
+
+# OpenCode skanuje projektowe .opencode/tools|agents|skills tylko gdy katalog jest worktree
+# gita (inaczej projectID=global i pomija zasoby projektu). Stąd git init w obrazie.
+RUN cd /app/adapters/opencode/project \
+    && git init -q . && git config user.email ci@local && git config user.name ci
+
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+CMD ["python3", "-m", "adapters.opencode.adapter"]
